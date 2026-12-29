@@ -3,10 +3,10 @@
 #		docker build -t thios-plex-rewind-subtitle-displayer .
 # Then the docker compose file (See the command in that file itself)
 
-# Use the official .NET runtime dependencies image for Debian 12 (Bookworm) Slim.
+# Use the official .NET runtime dependencies image for Ubuntu 26.04 (Resolute).
 # This uses glibc and should be more compatible with standard linux-x64 builds.
-ARG DOTNET_VERSION=9.0 # Adjust if needed
-FROM mcr.microsoft.com/dotnet/runtime-deps:${DOTNET_VERSION}-bookworm-slim
+ARG DOTNET_VERSION=11.0 # Adjust if needed
+FROM mcr.microsoft.com/dotnet/runtime-deps:${DOTNET_VERSION}-resolute
 
 # Set the working directory inside the container
 WORKDIR /app
