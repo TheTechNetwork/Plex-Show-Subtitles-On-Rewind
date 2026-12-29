@@ -16,12 +16,12 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@v3
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
-          dotnet-version: '9.0.x'
+          dotnet-version: '11.0.x'
 
       - name: Restore dependencies
         run: dotnet restore
@@ -34,13 +34,13 @@ jobs:
         run: |
           mkdir -p release-assets
           # Find the executable (it might have version in the filename)
-          $WindowsExecutable = Get-ChildItem -Path "bin/Release/net9.0/win-x64/publish" -Filter "RewindSubtitleDisplayerForPlex*.exe" | Select-Object -First 1
+          $WindowsExecutable = Get-ChildItem -Path "bin/Release/net11.0/win-x64/publish" -Filter "RewindSubtitleDisplayerForPlex*.exe" | Select-Object -First 1
           if ($WindowsExecutable) {
             Write-Host "Found Windows executable: $($WindowsExecutable.FullName)"
             Copy-Item $WindowsExecutable.FullName -Destination "release-assets/RewindSubtitleDisplayerForPlex_${{ github.event.inputs.version }}_win-x64.exe"
           } else {
             Write-Host "ERROR: Windows executable not found!"
-            Get-ChildItem -Path "bin/Release/net9.0/win-x64/publish" -Recurse | Format-Table Name, Length, LastWriteTime
+            Get-ChildItem -Path "bin/Release/net11.0/win-x64/publish" -Recurse | Format-Table Name, Length, LastWriteTime
             exit 1
           }
           
@@ -63,7 +63,7 @@ jobs:
           }
 
       - name: Upload Windows artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: windows-artifact
           path: release-assets/RewindSubtitleDisplayerForPlex_${{ github.event.inputs.version }}_win-x64.exe
@@ -73,12 +73,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@v3
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
-          dotnet-version: '9.0.x'
+          dotnet-version: '11.0.x'
 
       - name: Restore dependencies
         run: dotnet restore
@@ -91,14 +91,14 @@ jobs:
         run: |
           mkdir -p release-assets
           # Find the executable (it might have version in the filename)
-          LINUX_EXECUTABLE=$(find bin/Release/net9.0/linux-x64/publish -type f -executable -name "RewindSubtitleDisplayerForPlex*" | head -n 1)
+          LINUX_EXECUTABLE=$(find bin/Release/net11.0/linux-x64/publish -type f -executable -name "RewindSubtitleDisplayerForPlex*" | head -n 1)
           if [ -n "$LINUX_EXECUTABLE" ]; then
             echo "Found Linux executable: $LINUX_EXECUTABLE"
             cp "$LINUX_EXECUTABLE" release-assets/RewindSubtitleDisplayerForPlex_${{ github.event.inputs.version }}_linux-x64
             chmod +x release-assets/RewindSubtitleDisplayerForPlex_${{ github.event.inputs.version }}_linux-x64
           else
             echo "ERROR: Linux executable not found!"
-            find bin/Release/net9.0/linux-x64/publish -type f -ls
+            find bin/Release/net11.0/linux-x64/publish -type f -ls
             exit 1
           fi
           
@@ -116,7 +116,7 @@ jobs:
           echo "Linux executable test passed!"
 
       - name: Upload Linux artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: linux-artifact
           path: release-assets/RewindSubtitleDisplayerForPlex_${{ github.event.inputs.version }}_linux-x64
@@ -126,12 +126,12 @@ jobs:
     runs-on: macos-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@v3
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
-          dotnet-version: '9.0.x'
+          dotnet-version: '11.0.x'
 
       - name: Restore dependencies
         run: dotnet restore
@@ -144,14 +144,14 @@ jobs:
         run: |
           mkdir -p release-assets
           # Find the executable (it might have version in the filename)
-          MACOS_EXECUTABLE=$(find bin/Release/net9.0/osx-x64/publish -type f -perm +111 -name "RewindSubtitleDisplayerForPlex*" | head -n 1)
+          MACOS_EXECUTABLE=$(find bin/Release/net11.0/osx-x64/publish -type f -perm +111 -name "RewindSubtitleDisplayerForPlex*" | head -n 1)
           if [ -n "$MACOS_EXECUTABLE" ]; then
             echo "Found macOS executable: $MACOS_EXECUTABLE"
             cp "$MACOS_EXECUTABLE" release-assets/RewindSubtitleDisplayerForPlex_${{ github.event.inputs.version }}_osx-x64
             chmod +x release-assets/RewindSubtitleDisplayerForPlex_${{ github.event.inputs.version }}_osx-x64
           else
             echo "ERROR: macOS executable not found!"
-            find bin/Release/net9.0/osx-x64/publish -type f -ls
+            find bin/Release/net11.0/osx-x64/publish -type f -ls
             exit 1
           fi
           
@@ -169,7 +169,7 @@ jobs:
           echo "macOS executable test passed!"
 
       - name: Upload macOS artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: macos-artifact
           path: release-assets/RewindSubtitleDisplayerForPlex_${{ github.event.inputs.version }}_osx-x64
@@ -183,7 +183,7 @@ jobs:
     
     steps:
       - name: Download all artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           path: release-assets
 
@@ -195,7 +195,7 @@ jobs:
 
       - name: Create Release
         id: create_release
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
         with:
           tag_name: v${{ github.event.inputs.version }}
           name: v${{ github.event.inputs.version }}
